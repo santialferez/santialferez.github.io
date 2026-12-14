@@ -146,9 +146,11 @@
       timer=setTimeout(()=>feedback.textContent='',2600);
     }catch{
       const dlg=$('#cite-dialog');
+      dlg.setAttribute('aria-label',feedback.id==='copy-feedback'?t('Email address','Correo electrónico'):t('Citation','Referencia'));
       $('p',dlg).textContent=value;
       dlg.showModal();
       getSelection().selectAllChildren($('p',dlg));
+      dlg.onclose=()=>{ $('p',dlg).textContent=''; };
     }
   }
   for(const p of articles){
@@ -159,6 +161,10 @@
     btn.onclick=()=>copy(citation,t('Citation copied','Referencia copiada'),$('#notify'));
   }
   $('#copy').hidden=false;
-  $('#copy').onclick=()=>copy($('.mail-line a').textContent,t('Copied','Copiado'),$('#copy-feedback'));
+  $('#copy').onclick=()=>{
+    const domain=$('#domain').textContent.replaceAll(' [dot] ','.');
+    const address=[$('#mailbox').textContent,domain].join('@');
+    copy(address,t('Copied','Copiado'),$('#copy-feedback'));
+  };
   syncNav();
 })();

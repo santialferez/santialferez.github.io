@@ -24,22 +24,23 @@
 <meta property="og:title" content="{{title}}">
 <meta property="og:description" content="{{description}}">
 <meta property="og:url" content="{{page}}">
-<meta property="og:image" content="{{base}}assets/profile.jpg">
-<meta property="og:image:alt" content="Santiago Alférez · Universitat Politècnica de Catalunya">
+<meta property="og:image" content="{{base}}{{asset('assets/profile.jpg')}}">
+<meta property="og:image:alt" content="Santiago Alférez · CoDAlab · Universitat Politècnica de Catalunya">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="{{asset('style.css')}}">
 <script type="application/ld+json">{{{
 "@context":"https://schema.org","@type":"ProfilePage","url":page,"mainEntity":{
 "@type":"Person","name":name,"alternateName":"Edwin Santiago Alférez Baquero",
-"url":base,"email":"mailto:"+email,"image":base+"assets/santiago-alferez.webp","sameAs":profiles.values()|list,
+"url":base,"image":base+"assets/santiago-alferez.webp","sameAs":profiles.values()|list,
+"memberOf":{"@type":"Organization","name":"CoDAlab","alternateName":"Control, Data and Artificial Intelligence Laboratory","url":group},
 "jobTitle":t("Assistant Professor","Profesor lector"),"worksFor":{"@type":"CollegeOrUniversity","name":"Universitat Politècnica de Catalunya","url":"https://www.upc.edu/"},
 "knowsAbout":["Biomedical engineering","Computer vision","Explainable artificial intelligence","Computational hematology"]
 }}|tojson}}</script>
-<script defer src="graphics.js"></script>
-<script defer src="site.js"></script>
+<script defer src="{{asset('graphics.js')}}"></script>
+<script defer src="{{asset('site.js')}}"></script>
 </head>
 <body>
 {{symbols()}}
@@ -66,7 +67,10 @@
 <p class="eyebrow"><span></span>{{t('Assistant Professor','Profesor lector')}}</p>
 <h1 id="name" aria-label="Santiago Alférez, PhD">Santiago Alférez<span class="degree">PhD</span></h1>
 <p class="role">{{t('Department of Mathematics','Departamento de Matemáticas')}}<br><a href="https://www.upc.edu/{{lang}}" target="_blank" rel="noopener">Universitat Politècnica de Catalunya (UPC)</a></p>
+<div class="affiliation">
+{{external(t('CoDAlab Research Group','Grupo de investigación CoDAlab'),group)}}
 <p class="location">{{icon('pin')}} {{t('Barcelona, Spain','Barcelona, España')}}</p>
+</div>
 </div>
 <div class="portrait">
 <canvas id="wave" aria-hidden="true"></canvas>
@@ -111,7 +115,7 @@
 <h3>{{t('What evidence does a model use?', '¿En qué se basa una predicción?')}}</h3>
 <p>{{t('When a model flags a neutrophil, is it using the granules in the cytoplasm or a difference in staining? I lead xAI-HEALTH at UPC, where we compare the regions that influence a prediction with the features clinicians use. Our work also covers image quality in fetal ultrasound.', 'Cuando un modelo señala un neutrófilo, ¿se basa en los gránulos del citoplasma o en una diferencia de tinción? Dirijo xAI-HEALTH en la UPC, donde comparamos las regiones que influyen en una predicción con los rasgos que usan los especialistas. También estudiamos la calidad de la imagen en ecografía fetal.')}}</p>
 <p>{{t('In our NObSP preprint, we use oblique projections to separate the contributions of different features to a neural network’s output.', 'En el preprint de NObSP usamos proyecciones oblicuas para separar la contribución de distintos rasgos a la salida de una red neuronal.')}}</p>
-<div class="links">{{external('xAI-HEALTH · 2024–2027','https://futur.upc.edu/39886194')}}{{external('NObSP · arXiv','https://arxiv.org/abs/2609.17825')}}{{external('CoDAlab','https://codalab.upc.edu/en/welcome2026')}}</div>
+<div class="links">{{external('xAI-HEALTH · 2024–2027','https://futur.upc.edu/39886194')}}{{external('NObSP · arXiv','https://arxiv.org/abs/2609.17825')}}{{external('CoDAlab',group)}}</div>
 {% else %}
 <h3>{{t('How do we identify organisms in the water?', '¿Cómo identificamos organismos en el agua?')}}</h3>
 <p>{{t('I lead the UPC team in BlueOcean, a Marie Skłodowska-Curie Doctoral Network coordinated by the Technical University of Denmark. We combine shape with information from many wavelengths of light to identify and count objects in marine images.', 'Dirijo el equipo de la UPC en BlueOcean, una red doctoral Marie Skłodowska-Curie coordinada por la Universidad Técnica de Dinamarca. Combinamos la forma y la información de distintas longitudes de onda de la luz para identificar y contar objetos en imágenes marinas.')}}</p>
@@ -148,8 +152,11 @@
 <footer id="contact"><div class="wrap">
 <div class="contact-main"><div>
 <h2>{{t('Get in touch','Contacto')}}</h2>
-<div class="mail-line"><a href="mailto:{{email}}">{{email}}</a><button hidden id="copy" aria-label="{{t('Copy email','Copiar correo')}}">{{icon('copy')}}</button><span id="copy-feedback" role="status"></span></div></div>
-<div class="address"><strong>Santiago Alférez, PhD</strong><br>{{t('Department of Mathematics','Departamento de Matemáticas')}} · EEBE<br>Universitat Politècnica de Catalunya · Barcelona</div>
+<div class="mail-line">
+<span class="obfuscated" lang="en"><span id="mailbox">{{mailbox}}</span> [at] <span id="domain">{{domain|replace('.', ' [dot] ')}}</span></span>
+<button hidden id="copy">{{icon('copy')}} {{t('Copy email','Copiar correo')}}</button>
+<span id="copy-feedback" role="status"></span></div></div>
+<div class="address"><strong>Santiago Alférez, PhD</strong> · {{external('CoDAlab',group)}}<br>{{t('Department of Mathematics','Departamento de Matemáticas')}} · EEBE<br>Universitat Politècnica de Catalunya · Barcelona</div>
 </div>
 <div class="footline"><span>© 2026 Santiago Alférez</span>{{profiles_list()}}<a href="#profile" class="top-link">{{t('Back to top','Volver arriba')}} {{icon('up')}}</a></div>
 <small>{{t('Cell images','Imágenes celulares')}} © {{external('Acevedo et al. (2020)','https://data.mendeley.com/datasets/snkd93bnjr/1','credit')}} · {{external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','credit')}} · {{t('Cropped for display','Recorte para la web')}}</small>

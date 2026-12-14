@@ -1,4 +1,5 @@
 """Regenerate both static pages and their public one-page CVs."""
+import hashlib
 import json
 from pathlib import Path
 from jinja2 import Environment, FileSystemLoader, StrictUndefined
@@ -7,8 +8,17 @@ from weasyprint import HTML
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT.parent / "docs"
 BASE = "https://santialferez.github.io/"
+GROUP = "https://codalab.upc.edu/en/welcome2026"
+MAILBOX, DOMAIN = "santiago.alferez", "upc.edu"
 env = Environment(loader=FileSystemLoader(ROOT), autoescape=True, undefined=StrictUndefined,
                   trim_blocks=True, lstrip_blocks=True)
+
+def asset(path):
+    """Keep the contact markup and the script that reads it in sync across cached visits."""
+    digest = hashlib.sha256((SITE / path).read_bytes()).hexdigest()[:10]
+    return f"{path}?v={digest}"
+
+env.globals["asset"] = asset
 papers = json.loads((ROOT / "publications.json").read_text())
 slides = json.loads((ROOT / "slides.json").read_text())
 for p in papers:
@@ -53,10 +63,12 @@ for lang in ['en','es']:
         ('2006',t('Degrees in Physics and Electronic Engineering','Física e Ingeniería Electrónica'),'Universidad Industrial de Santander'),
     ]
     info=dict(lang=lang,t=t,base=BASE,title=title,description=desc,profiles=profiles,nav=nav,career=career,degrees=degrees,papers=papers,slides=slides,
-              email='santiago.alferez@upc.edu',cv='Santiago-Alferez-CV-'+lang.upper()+'.pdf',name='Santiago Alférez')
+              group=GROUP,mailbox=MAILBOX,domain=DOMAIN,cv='Santiago-Alferez-CV-'+lang.upper()+'.pdf',name='Santiago Alférez')
     page=env.get_template("home.html").render(**info)
+    address = f"{MAILBOX}@{DOMAIN}"
+    assert address not in page and 'mailto:' not in page, "Keep the plain address out of the web pages"
     (SITE/t("index.html","es.html")).write_text(page)
-    doc=HTML(string=env.get_template("cv.html").render(**info),base_url=str(SITE)+'/').render()
+    doc=HTML(string=env.get_template("cv.html").render(email=address, **info),base_url=str(SITE)+'/').render()
     assert len(doc.pages)==1, f"CV overflow ({lang})"
     doc.write_pdf(SITE/'assets'/info['cv'])
     print(f'{lang} · {len(papers)} entries · {len(slides)} slides · CV generated')
