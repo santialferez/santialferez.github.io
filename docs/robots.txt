@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://santialferez.github.io/sitemap.xml

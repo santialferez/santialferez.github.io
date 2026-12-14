@@ -1,0 +1,29 @@
+<section class="publications" id="publications" aria-labelledby="publications-title">
+<div class="wrap section">
+<div class="section-top"><h2 id="publications-title">{{nav.publications}}</h2>{{external(t('Full list on Google Scholar','Ver todas en Google Scholar'),profiles.scholar)}}</div>
+<p class="metrics">{{t('2,170 citations','2170 citas')}} <b>·</b> {{t('h-index 18','Índice h de 18')}} <b>·</b> {{t('i10-index 20','Índice i10 de 20')}} <span>Google Scholar, {{t('14 Dec 2026','14 dic 2026')}}</span></p>
+<div id="paper-tools" hidden>
+<div class="filters"><button id="selected" aria-pressed="true">{{t('Selected','Destacadas')}}</button>
+<button id="all" aria-pressed="false">{{t('All','Todas')}} ({{papers|length}})</button></div>
+<label class="search">{{icon('search')}}<input type="search" aria-label="{{t('Search publications','Buscar publicaciones')}}" placeholder="{{t('Title, author or year','Título, autor o año')}}"></label>
+</div>
+<div class="papers">
+{% for paper in papers %}
+<article class="paper" {% if paper.get('selected') %}data-pick{% endif %}>
+<div class="year">{{paper.year}}</div>
+<div>
+<h3 lang="en"><a href="{{paper.url}}" target="_blank" rel="noopener">{{paper.title}} {{icon('out')}}</a></h3>
+<p class="authors">{% for person in paper.authors.split(', ') %}{% if 'Alférez' in person %}<strong>{{person}}</strong>{% else %}{{person}}{% endif %}{% if not loop.last %}, {% endif %}{% endfor %}</p>
+<p class="journal" lang="en">{{paper.venue}}{% if paper.get('preprint') %} · Preprint{% endif %}</p>
+</div>
+<div class="paper-links">{% if paper.get('data') %}{{external(t('Dataset','Datos'),paper.data)}}{% endif %}
+<button hidden aria-label="{{t('Copy citation','Copiar referencia')}} · {{paper.title}}" class="cite">{{icon('copy')}} {{t('Cite','Citar')}}</button></div>
+</article>
+{% endfor %}</div>
+<div class="no-results" role="status" hidden>{{t('No matching publications.','No hay publicaciones que coincidan.')}} <button class="textlink">{{t('Clear search','Borrar búsqueda')}}</button></div>
+<div class="pub-bottom"><button class="textlink" id="show-all" hidden>{{t('Explore all','Explorar las')}} {{papers|length}} {{t('publications','publicaciones')}} {{icon('arrow')}}</button>
+{{external('FUTUR · UPC',profiles.futur)}}</div>
+<dialog id="cite-dialog" aria-label="{{t('Citation','Referencia')}}"><button aria-label="{{t('Close','Cerrar')}}" class="close">{{icon('cross')}}</button><p></p></dialog>
+<div id="notify" role="status"></div>
+</div>
+</section>

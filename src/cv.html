@@ -1,0 +1,40 @@
+<!doctype html><html lang="{{lang}}"><head><meta charset="utf-8"><title>Santiago Alférez · {{t('Academic CV','Currículum académico')}}</title><meta name="author" content="Santiago Alférez">
+<link href="style.css" rel="stylesheet">
+<style>
+@page{size:A4;margin:16mm 18mm 17mm;@bottom-left{content:"Santiago Alférez   /   UPC";font:500 9pt Instrument;color:#5a5d68}
+@bottom-right{content:"{{t('December 2026','Diciembre de 2026')}}";font:500 9pt Instrument;color:#5a5d68}}
+body{font-size:10pt;line-height:1.35;color:#2e3743}
+h1{font-size:35pt;line-height:1.14;margin:0;color:#131f2e}
+b,strong{font-weight:600}
+a{color:var(--wine)}
+header{border-bottom:1pt solid var(--wine);padding-bottom:8pt;margin-bottom:9pt}
+header p{margin:2pt 0 0}
+h2{font-size:16.5pt;margin:12pt 0 4pt;color:var(--wine);letter-spacing:-.02em}
+td{padding:1.6pt 0;vertical-align:top}
+td:first-child{width:93pt;color:var(--sub);font-size:9.4pt}
+table{width:100%;border-collapse:collapse;font:inherit}
+.item{margin-bottom:4pt}
+.small{font-size:9.5pt}
+</style></head>
+<body>
+<header>
+<h1>Santiago Alférez<span class="degree">PhD</span></h1>
+<p><strong>{{t('Assistant Professor · Department of Mathematics','Profesor lector · Departamento de Matemáticas')}}</strong> · Universitat Politècnica de Catalunya</p>
+<p class="small">{{t('Barcelona, Spain','Barcelona, España')}} &nbsp;·&nbsp; <a href="mailto:{{email}}">{{email}}</a> &nbsp;·&nbsp; <a href="{{profiles.orcid}}">ORCID 0000-0001-8661-1096</a> &nbsp;·&nbsp; <a href="{{base}}">santialferez.github.io</a></p>
+</header>
+<p>{{t('I develop computer vision methods for biomedical images. My research with CoDAlab and Hospital Clínic de Barcelona examines how neural networks recognize abnormalities in blood cells and how clinicians can assess their decisions.', 'Desarrollo métodos de visión por computador para imágenes biomédicas. Con CoDAlab y el Hospital Clínic de Barcelona investigo cómo reconocen las redes neuronales las anomalías de las células sanguíneas y cómo pueden los especialistas evaluar sus decisiones.')}}</p>
+<h2>{{t('Academic appointments','Experiencia académica')}}</h2>
+<table>{% for period,role,where,_ in career %}<tr><td>{{period}}</td><td><strong>{{role}}{% if 'Rosario' in where %} {{t('and PhD Program Director','y director de doctorado')}}{% endif %}</strong> · {{'CIMNE · UPC' if where.startswith('CIMNE') else where.split(' · ')[0]}}</td></tr>{% endfor %}</table>
+<h2>{{t('Education','Formación académica')}}</h2>
+<table>{% for year,degree,school in degrees %}<tr><td>{{year}}</td><td><strong>{{degree}}</strong> · {{school}}</td></tr>{% endfor %}</table>
+<h2>{{t('Research leadership','Dirección de proyectos')}}</h2>
+<p class="item"><a href="https://futur.upc.edu/39886194"><b>xAI-HEALTH</b></a> · {{t('Principal investigator since 2025. Explainable deep learning in medical image analysis.','Investigador principal desde 2025. Aprendizaje profundo explicable en el análisis de imágenes médicas.')}} AEI · PID2023-146261OB-I00 · 2024–2027.</p>
+<p class="item"><a href="https://cordis.europa.eu/project/id/101312043"><b>BlueOcean</b></a> · {{t('UPC principal investigator. AI and computer vision for marine ecosystem monitoring.', 'Investigador principal en la UPC. IA y visión por computador para el seguimiento de ecosistemas marinos.')}} Horizon Europe · MSCA Doctoral Network 101312043 · 2026–2030.</p>
+<h2>{{t('Selected publications and open data','Publicaciones y datos abiertos seleccionados')}}</h2>
+{% for p in papers if p.get('selected') and not p.get('preprint') %}
+<p class="item small">{{p.authors.split(',')[0]}} et al. ({{p.year}}). <a href="{{p.url}}">{{p.title}}</a>. <i>{{p.venue}}</i>. {% if p.get('data') %}<a href="{{p.data}}">{{t('Dataset','Datos')}} ↗</a>{% endif %}</p>
+{% endfor %}
+<p class="small"><a href="{{profiles.scholar}}">Google Scholar</a> &nbsp;·&nbsp; <a href="{{profiles.futur}}">FUTUR – UPC</a> &nbsp;·&nbsp; <a href="{{base}}#hemarai">{{t('Invited talk','Conferencia invitada')}} · HemaRAI, MICCAI 2026</a></p>
+<h2>{{t('Teaching, supervision and recognition','Docencia, dirección y reconocimientos')}}</h2>
+<p>{{t('Teaching in statistics and deep learning for engineering at EEBE. Over 30 master’s theses supervised and doctoral co-supervision at UPC. ISLH Young Investigator Award (2015). Co-inventor of Spanish patent ES2428215B2 on abnormal blood cell recognition (2014).', 'Docencia de estadística y aprendizaje profundo para la ingeniería en la EEBE. Más de 30 trabajos de fin de máster dirigidos y codirección de tesis doctoral en la UPC. Young Investigator Award de la ISLH (2015). Coinventor de la patente española ES2428215B2 sobre reconocimiento de células sanguíneas anormales (2014).')}}</p>
+</body></html>

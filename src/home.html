@@ -1,0 +1,157 @@
+{% from "icons.html" import icon, symbols %}
+{% macro external(label,url,cls='textlink') %}<a class="{{cls}}" href="{{url}}" target="_blank" rel="noopener">{{label}} {{icon('out')}}</a>{% endmacro %}
+{% macro profiles_list() %}
+<div class="profiles">{% for key,label in [('scholar','Google Scholar'), ('orcid','ORCID'), ('github','GitHub')] %}
+<a href="{{profiles[key]}}" target="_blank" rel="noopener" aria-label="{{label}}" title="{{label}}">{{icon(key)}}<span>{{label}}</span></a>
+{% endfor %}</div>
+{% endmacro %}
+{% macro download() %}<a href="assets/{{cv}}" class="button" download>{{icon('download')}} {{t('Download CV','Descargar CV')}}</a>{% endmacro %}
+{% set page=base+t('','es.html') %}
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="author" content="Santiago Alférez">
+<link rel="canonical" href="{{page}}">
+<link rel="alternate" hreflang="en" href="{{base}}">
+<link rel="alternate" hreflang="es" href="{{base}}es.html">
+<link rel="alternate" hreflang="x-default" href="{{base}}">
+<meta name="theme-color" content="#fcfaf8">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta property="og:url" content="{{page}}">
+<meta property="og:image" content="{{base}}assets/profile.jpg">
+<meta property="og:image:alt" content="Santiago Alférez · Universitat Politècnica de Catalunya">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-sans-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">{{{
+"@context":"https://schema.org","@type":"ProfilePage","url":page,"mainEntity":{
+"@type":"Person","name":name,"alternateName":"Edwin Santiago Alférez Baquero",
+"url":base,"email":"mailto:"+email,"image":base+"assets/santiago-alferez.webp","sameAs":profiles.values()|list,
+"jobTitle":t("Assistant Professor","Profesor lector"),"worksFor":{"@type":"CollegeOrUniversity","name":"Universitat Politècnica de Catalunya","url":"https://www.upc.edu/"},
+"knowsAbout":["Biomedical engineering","Computer vision","Explainable artificial intelligence","Computational hematology"]
+}}|tojson}}</script>
+<script defer src="graphics.js"></script>
+<script defer src="site.js"></script>
+</head>
+<body>
+{{symbols()}}
+<a class="skip" href="#profile">{{t('Skip to content','Ir al contenido')}}</a>
+<header class="masthead">
+<div class="wrap head-inner">
+<a href="#profile" aria-label="{{name}} · {{t('Home','Inicio')}}" class="brand"><img width="66" height="45" alt="SA" src="assets/mark.svg"></a>
+<nav id="menu" aria-label="{{t('Sections','Secciones')}}">
+{% for id,label in nav.items() %}<a href="#{{id}}" {% if loop.first %}aria-current="location"{% endif %}>{{label}}</a>
+{% endfor %}</nav>
+<div class="head-tools">
+<div class="langs" role="group" aria-label="{{t('Language','Idioma')}}">
+{% for code,href,label in [('en','index.html','English'),('es','es.html','Español')] %}<a href="{{href}}" lang="{{code}}" hreflang="{{code}}" aria-label="{{label}}" {% if code==lang %}aria-current="page"{% endif %}>{{code|upper}}</a>{% if loop.first %}<span>/</span>{% endif %}{% endfor %}
+</div>
+<a class="contact-link" href="#contact">{{icon('mail')}} {{t('Contact','Contacto')}}</a>
+<button id="menu-toggle" aria-label="{{t('Navigation menu','Menú de navegación')}}" aria-controls="menu" aria-expanded="false">{{icon('menu')}}{{icon('cross')}}</button>
+</div>
+</div>
+</header>
+<main>
+<section id="profile" class="hero" aria-labelledby="name">
+<div class="wrap hero-inner">
+<div class="hero-intro">
+<p class="eyebrow"><span></span>{{t('Assistant Professor','Profesor lector')}}</p>
+<h1 id="name" aria-label="Santiago Alférez, PhD">Santiago Alférez<span class="degree">PhD</span></h1>
+<p class="role">{{t('Department of Mathematics','Departamento de Matemáticas')}}<br><a href="https://www.upc.edu/{{lang}}" target="_blank" rel="noopener">Universitat Politècnica de Catalunya (UPC)</a></p>
+<p class="location">{{icon('pin')}} {{t('Barcelona, Spain','Barcelona, España')}}</p>
+</div>
+<div class="portrait">
+<canvas id="wave" aria-hidden="true"></canvas>
+<img class="portrait-image" src="assets/santiago-alferez.webp" alt="Santiago Alférez" width="1570" height="2094" fetchpriority="high">
+</div>
+<div class="hero-bio">
+<p>{{t('I work on computer vision and explainable AI for medical imaging. I study how neural networks recognize patterns in blood cells and whether they use the same clues as clinicians.', 'Trabajo en visión por computador e IA explicable aplicada a la imagen médica. Estudio si las redes neuronales reconocen las células sanguíneas por los mismos rasgos que usan los hematólogos.')}}</p>
+<div class="actions">{{download()}}{{profiles_list()}}</div>
+</div>
+</div>
+</section>
+<section class="wrap section" id="research" aria-labelledby="research-title">
+<div class="section-top">
+<h2 id="research-title">{{t('Research areas','Líneas de investigación')}}</h2>
+<a class="textlink talk-link" href="#hemarai">{{icon('present')}} {{t('Featured talk','Charla destacada')}} {{icon('arrow')}}</a>
+</div>
+{% set topics=[
+  ('blood',t('Blood cell','Morfología'),t('morphology','sanguínea'),'CellsiLAB'),
+  ('model',t('Explainable','IA'),t('AI','explicable'),'xAI-HEALTH'),
+  ('ocean',t('Marine','Imagen'),t('imaging','marina'),'BlueOcean')] %}
+<div class="topic-grid">
+{% for key,first,second,project in topics %}
+<a href="#{{key}}" class="topic {{key}}" aria-controls="{{key}}">
+{% if key=='blood' %}<div class="cells" aria-hidden="true">{% for cell in ['neutrophil','monocyte','eosinophil'] %}<img src="assets/{{cell}}.png" alt="" width="360" height="360">{% endfor %}</div>
+{% else %}<canvas aria-hidden="true" id="{{key}}-art"></canvas>{% endif %}
+<span class="topic-label">{{project}}</span>
+<span class="topic-name">{{first}}<br>{{second}}</span>
+<span class="circle">{{icon('arrow')}}</span>
+</a>
+{% endfor %}
+</div>
+{% for key,first,second,project in topics %}
+<article class="topic-detail" id="{{key}}" aria-label="{{project}}">
+<div><p class="eyebrow">{{project}}</p>
+{% if key=='blood' %}
+<h3>{{t('What can a blood smear tell us?', '¿Qué nos dice un frotis de sangre?')}}</h3>
+<p>{{t('At CellsiLAB, I work with engineers at UPC and hematologists at Hospital Clínic de Barcelona. We started by measuring the shape, color and texture of atypical lymphocytes. Today we also study how changes in staining between hospitals affect a model’s predictions.',
+'En CellsiLAB trabajo con ingenieros de la UPC y hematólogos del Hospital Clínic de Barcelona. Empezamos midiendo la forma, el color y la textura de linfocitos atípicos. Hoy también estudiamos cómo afectan a las predicciones de un modelo las diferencias de tinción entre hospitales.')}}</p>
+<p>{{t('We released 17,092 images of normal peripheral blood cells in eight groups. This collection later became the source for BloodMNIST. A second dataset documents abnormalities in neutrophils.', 'Publicamos 17.092 imágenes de células normales de sangre periférica agrupadas en ocho categorías. De esta colección surgió BloodMNIST. Un segundo conjunto de datos recoge anomalías en neutrófilos.')}}</p>
+<div class="links">{{external('CellsiLAB','https://cellsilab.com/')}}{{external(t('Blood cell dataset','Datos de células sanguíneas'),'https://data.mendeley.com/datasets/snkd93bnjr/1')}}{{external(t('Neutrophil dataset','Datos de neutrófilos'),'https://data.mendeley.com/datasets/rh3jw43hjs/1')}}</div>
+{% elif key=='model' %}
+<h3>{{t('What evidence does a model use?', '¿En qué se basa una predicción?')}}</h3>
+<p>{{t('When a model flags a neutrophil, is it using the granules in the cytoplasm or a difference in staining? I lead xAI-HEALTH at UPC, where we compare the regions that influence a prediction with the features clinicians use. Our work also covers image quality in fetal ultrasound.', 'Cuando un modelo señala un neutrófilo, ¿se basa en los gránulos del citoplasma o en una diferencia de tinción? Dirijo xAI-HEALTH en la UPC, donde comparamos las regiones que influyen en una predicción con los rasgos que usan los especialistas. También estudiamos la calidad de la imagen en ecografía fetal.')}}</p>
+<p>{{t('In our NObSP preprint, we use oblique projections to separate the contributions of different features to a neural network’s output.', 'En el preprint de NObSP usamos proyecciones oblicuas para separar la contribución de distintos rasgos a la salida de una red neuronal.')}}</p>
+<div class="links">{{external('xAI-HEALTH · 2024–2027','https://futur.upc.edu/39886194')}}{{external('NObSP · arXiv','https://arxiv.org/abs/2609.17825')}}{{external('CoDAlab','https://codalab.upc.edu/en/welcome2026')}}</div>
+{% else %}
+<h3>{{t('How do we identify organisms in the water?', '¿Cómo identificamos organismos en el agua?')}}</h3>
+<p>{{t('I lead the UPC team in BlueOcean, a Marie Skłodowska-Curie Doctoral Network coordinated by the Technical University of Denmark. We combine shape with information from many wavelengths of light to identify and count objects in marine images.', 'Dirijo el equipo de la UPC en BlueOcean, una red doctoral Marie Skłodowska-Curie coordinada por la Universidad Técnica de Dinamarca. Combinamos la forma y la información de distintas longitudes de onda de la luz para identificar y contar objetos en imágenes marinas.')}}</p>
+<p>{{t('Our research explores how hyperspectral and 3D images can help distinguish phytoplankton, zooplankton and microplastics.', 'Investigamos cómo las imágenes hiperespectrales y tridimensionales pueden ayudar a distinguir fitoplancton, zooplancton y microplásticos.')}}</p>
+<div class="links">{{external('BlueOcean · 2026–2030','https://cordis.europa.eu/project/id/101312043'+t('','/es'))}}{{external('UPC · FUTUR','https://futur.upc.edu/43676266')}}</div>
+{% endif %}
+</div><button hidden class="close panel-close" aria-label="{{t('Close details','Cerrar detalles')}}">{{icon('cross')}}</button></article>
+{% endfor %}
+{% include 'talk.html' %}
+</section>
+{% include 'papers.html' %}
+<section class="wrap section bio-grid" id="experience" aria-labelledby="experience-title">
+<div><h2 id="experience-title">{{t('Experience','Trayectoria')}}</h2>
+<p>{{t('I trained in physics and electronic engineering in Colombia. My first medical imaging project used infrared thermography to study breast cancer. In 2010 I joined CoDAlab in Barcelona to study blood cells.','Me formé en física e ingeniería electrónica en Colombia. Mi primer proyecto de imagen médica usó termografía infrarroja para estudiar el cáncer de mama. En 2010 me incorporé a CoDAlab en Barcelona para estudiar células sanguíneas.')}}</p>
+{{download()}}</div>
+<div class="timeline">
+{% for period,role,where,detail in career %}
+<div class="job"><span>{{period}}</span><div><h3>{{role}}</h3><p>{{where}}</p>{% if detail %}<p class="detail">{{detail}}</p>{% endif %}</div></div>
+{% endfor %}
+<details><summary>{{t('Education','Formación académica')}}</summary>
+{% for year,degree,school in degrees %}<div class="job"><span>{{year}}</span><div><h3>{{degree}}</h3><p>{{school}}</p></div></div>{% endfor %}</details>
+</div>
+</section>
+<section id="teaching" class="teaching"><div class="wrap section bio-grid">
+<div><h2>{{t('Teaching','Docencia')}}</h2><p>{{t('I teach engineering students at the Barcelona East School of Engineering (EEBE), part of UPC.', 'Imparto clases a estudiantes de ingeniería en la Escuela de Ingeniería de Barcelona Este (EEBE) de la UPC.')}}</p>
+{{external('EEBE · UPC','https://eebe.upc.edu/ca/')}}</div>
+<div class="courses">
+<div><h3>{{t('Foundations of Deep Learning for Engineering','Fundamentos del aprendizaje profundo para la ingeniería')}}</h3><p>{{t('An undergraduate elective taught in English. Students build neural networks in Python and investigate how their design affects what they learn.', 'Optativa de grado en inglés. Los estudiantes construyen redes neuronales en Python y estudian cómo influye su diseño en lo que aprenden.')}}</p></div>
+<div><h3>{{t('Statistics','Estadística')}}</h3><p>{{t('Probability, estimation and hypothesis testing in engineering, with practical data analysis in R.', 'Probabilidad, estimación y contrastes de hipótesis aplicados a la ingeniería, con prácticas de análisis de datos en R.')}}</p></div>
+<div><h3>{{t('Thesis supervision','Dirección de tesis y trabajos de fin de máster')}}</h3><p>{{t('I have supervised more than 30 master’s theses and currently co-supervise doctoral research at UPC. If you have a project in mind, send me a short description of the question you want to explore.', 'He dirigido más de 30 trabajos de fin de máster y actualmente codirijo una tesis doctoral en la UPC. Si tienes un proyecto en mente, escríbeme y cuéntame qué pregunta te gustaría investigar.')}}</p></div>
+</div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+<div class="contact-main"><div>
+<h2>{{t('Get in touch','Contacto')}}</h2>
+<div class="mail-line"><a href="mailto:{{email}}">{{email}}</a><button hidden id="copy" aria-label="{{t('Copy email','Copiar correo')}}">{{icon('copy')}}</button><span id="copy-feedback" role="status"></span></div></div>
+<div class="address"><strong>Santiago Alférez, PhD</strong><br>{{t('Department of Mathematics','Departamento de Matemáticas')}} · EEBE<br>Universitat Politècnica de Catalunya · Barcelona</div>
+</div>
+<div class="footline"><span>© 2026 Santiago Alférez</span>{{profiles_list()}}<a href="#profile" class="top-link">{{t('Back to top','Volver arriba')}} {{icon('up')}}</a></div>
+<small>{{t('Cell images','Imágenes celulares')}} © {{external('Acevedo et al. (2020)','https://data.mendeley.com/datasets/snkd93bnjr/1','credit')}} · {{external('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/','credit')}} · {{t('Cropped for display','Recorte para la web')}}</small>
+</div></footer>
+</body></html>

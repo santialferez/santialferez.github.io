@@ -1,0 +1,24 @@
+<article id="hemarai" class="talk">
+<div class="talk-copy">
+<p class="eyebrow"><span></span>{{t('Invited talk','Conferencia invitada')}}</p>
+<h3 lang="en">From Classical Image Analysis to Explainable AI</h3>
+<p>{{t('Fifteen years of computational blood cell morphology, from measuring a nucleus to testing which features a neural network relies on.', 'Quince años de análisis computacional de células sanguíneas, desde la medición del núcleo hasta el estudio de los rasgos que utiliza una red neuronal.')}}</p>
+{{external('HemaRAI · MICCAI 2026','https://unica-visual-intelligence-lab.github.io/MICCAI-2026-WS/')}}
+<span class="date">{{t('Strasbourg · 1 October 2026','Estrasburgo · 1 de octubre de 2026')}}</span>
+<div class="links"><button hidden class="button watch" data-open>{{icon('present')}} {{t('View slides','Ver diapositivas')}}</button>
+<a class="textlink" href="assets/HemaRAI-MICCAI-2026.pdf" target="_blank" rel="noopener">PDF · 21 MB {{icon('out')}}</a></div>
+</div>
+<a class="slide-cover" data-open href="assets/HemaRAI-MICCAI-2026.pdf" aria-label="{{t('Open presentation','Abrir presentación')}}">
+<img loading="lazy" src="assets/slides/01.webp" alt="HemaRAI · MICCAI 2026" width="1608" height="905">
+<span>{{icon('expand')}}</span></a>
+<dialog id="viewer" aria-label="HemaRAI · MICCAI 2026">
+<div class="viewer-toolbar"><strong>HemaRAI · MICCAI 2026</strong><a href="assets/HemaRAI-MICCAI-2026.pdf" download>{{icon('download')}} PDF</a>
+<button class="close" aria-label="{{t('Close slides','Cerrar presentación')}}" autofocus>{{icon('cross')}}</button></div>
+<img id="slide" alt="" width="1608" height="905">
+<div class="slide-controls">
+<button id="prev" aria-label="{{t('Previous slide','Diapositiva anterior')}}">{{icon('arrow')}}</button>
+<output aria-live="polite"></output>
+<button id="next" aria-label="{{t('Next slide','Diapositiva siguiente')}}">{{icon('arrow')}}</button>
+<select aria-label="{{t('Jump to slide','Ir a la diapositiva')}}" lang="en">{% for subject in slides %}<option value="{{loop.index}}">{{loop.index}}. {{subject}}</option>{% endfor %}</select>
+</div></dialog>
+</article>

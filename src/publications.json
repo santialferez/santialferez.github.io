@@ -1,0 +1,186 @@
+[
+  {
+    "year": 2026,
+    "title": "Generative Artificial Intelligence in Peripheral Blood Morphology: Synthetic Image Creation and Digital Stain Normalization",
+    "authors": "A. Merino, K. Barrera, S. Alférez, J. Rodellar",
+    "venue": "International Journal of Laboratory Hematology",
+    "doi": "10.1111/ijlh.70239",
+    "selected": true
+  },
+  {
+    "year": 2026,
+    "title": "NObSP: Functional Decomposition of Neural Networks via Oblique Subspace Projections",
+    "authors": "A. Caicedo, V. De La Hoz, S. Alférez",
+    "venue": "arXiv · 2609.17825",
+    "preprint": true,
+    "url": "https://arxiv.org/abs/2609.17825",
+    "selected": true
+  },
+  {
+    "year": 2026,
+    "title": "Quantitative Evaluation of Explanation Quality in Fetal Ultrasound Quality Criterion Detection Using Saliency Maps",
+    "authors": "A. S. Varrier, S. Alférez, M. Riera-Marin, J. Velayudhan, J. Sabria, S. Okkath Krishnanunni",
+    "venue": "IEEE International Symposium on Biomedical Imaging (ISBI)",
+    "doi": "10.1109/ISBI61048.2026.11515723",
+    "selected": true
+  },
+  {
+    "year": 2025,
+    "title": "DEFENDIFY: defense amplified with transfer learning for obfuscated malware framework",
+    "authors": "R. Castillo Camargo, J. Murcia Nieto, N. Rojas, D. Díaz-López, S. Alférez, A. L. Perales Gómez, P. Nespoli, F. Gómez Mármol, U. Karabiyik",
+    "venue": "Cybersecurity",
+    "doi": "10.1186/s42400-025-00396-z"
+  },
+  {
+    "year": 2024,
+    "title": "A deep learning approach for automatic recognition of abnormalities in the cytoplasm of neutrophils",
+    "authors": "K. Barrera, J. Rodellar, S. Alférez, A. Merino",
+    "venue": "Computers in Biology and Medicine",
+    "doi": "10.1016/j.compbiomed.2024.108691",
+    "selected": true,
+    "data": "https://data.mendeley.com/datasets/rh3jw43hjs/1"
+  },
+  {
+    "year": 2023,
+    "title": "Automatic normalized digital color staining in the recognition of abnormal blood cells using generative adversarial networks",
+    "authors": "K. Barrera, J. Rodellar, S. Alférez, A. Merino",
+    "venue": "Computer Methods and Programs in Biomedicine",
+    "doi": "10.1016/j.cmpb.2023.107629"
+  },
+  {
+    "year": 2022,
+    "title": "A Deep Learning Approach for the Morphological Recognition of Reactive Lymphocytes in Patients with COVID-19 Infection",
+    "authors": "J. Rodellar, K. Barrera, S. Alférez, L. Boldú, J. Laguna, A. Molina, A. Merino",
+    "venue": "Bioengineering",
+    "doi": "10.3390/bioengineering9050229"
+  },
+  {
+    "year": 2021,
+    "title": "A new convolutional neural network predictive model for the automatic recognition of hypogranulated neutrophils in myelodysplastic syndromes",
+    "authors": "A. Acevedo, A. Merino, L. Boldú, Á. Molina, S. Alférez, J. Rodellar",
+    "venue": "Computers in Biology and Medicine",
+    "doi": "10.1016/j.compbiomed.2021.104479"
+  },
+  {
+    "year": 2021,
+    "title": "Automatic identification of malaria and other red blood cell inclusions using convolutional neural networks",
+    "authors": "A. Molina, J. Rodellar, L. Boldú, A. Acevedo, S. Alférez, A. Merino",
+    "venue": "Computers in Biology and Medicine",
+    "doi": "10.1016/j.compbiomed.2021.104680"
+  },
+  {
+    "year": 2020,
+    "title": "A Deep Learning Approach for Segmentation of Red Blood Cell Images and Malaria Detection",
+    "authors": "M. Delgado-Ortet, A. Molina, S. Alférez, J. Rodellar, A. Merino",
+    "venue": "Entropy",
+    "doi": "10.3390/e22060657"
+  },
+  {
+    "year": 2020,
+    "title": "A dataset of microscopic peripheral blood cell images for development of automatic recognition systems",
+    "authors": "A. Acevedo, A. Merino, S. Alférez, Á. Molina, L. Boldú, J. Rodellar",
+    "venue": "Data in Brief",
+    "doi": "10.1016/j.dib.2020.105474",
+    "selected": true,
+    "data": "https://data.mendeley.com/datasets/snkd93bnjr/1"
+  },
+  {
+    "year": 2020,
+    "title": "Sequential classification system for recognition of malaria infection using peripheral blood cell images",
+    "authors": "A. Molina, S. Alférez, L. Boldú, A. Acevedo, J. Rodellar, A. Merino",
+    "venue": "Journal of Clinical Pathology",
+    "doi": "10.1136/jclinpath-2019-206419"
+  },
+  {
+    "year": 2019,
+    "title": "Automatic recognition of different types of acute leukaemia in peripheral blood by image analysis",
+    "authors": "L. Boldú, A. Merino, S. Alférez, A. Molina, A. Acevedo, J. Rodellar",
+    "venue": "Journal of Clinical Pathology",
+    "doi": "10.1136/jclinpath-2019-205949"
+  },
+  {
+    "year": 2019,
+    "title": "Color clustering segmentation framework for image analysis of malignant lymphoid cells in peripheral blood",
+    "authors": "S. Alférez, A. Merino, A. Acevedo, L. Puigví, J. Rodellar",
+    "venue": "Medical & Biological Engineering & Computing",
+    "doi": "10.1007/s11517-019-01954-7"
+  },
+  {
+    "year": 2019,
+    "title": "Detection of Breast Cancer Using Infrared Thermography and Deep Neural Networks",
+    "authors": "F. J. Fernández-Ovies, E. Santiago Alférez-Baquero, E. J. de Andrés-Galiana, A. Cernea, Z. Fernández-Muñiz, J. L. Fernández-Martínez",
+    "venue": "Lecture Notes in Computer Science",
+    "doi": "10.1007/978-3-030-17935-9_46"
+  },
+  {
+    "year": 2019,
+    "title": "Quantitative Cytologic Descriptors to Differentiate CLL, Sézary, Granular, and Villous Lymphocytes Through Image Analysis",
+    "authors": "L. Puigví, A. Merino, S. Alférez, L. Boldú, A. Acevedo, J. Rodellar",
+    "venue": "American Journal of Clinical Pathology",
+    "doi": "10.1093/ajcp/aqz025"
+  },
+  {
+    "year": 2019,
+    "title": "Recognition of peripheral blood cell images using convolutional neural networks",
+    "authors": "A. Acevedo, S. Alférez, A. Merino, L. Puigví, J. Rodellar",
+    "venue": "Computer Methods and Programs in Biomedicine",
+    "doi": "10.1016/j.cmpb.2019.105020"
+  },
+  {
+    "year": 2018,
+    "title": "Image processing and machine learning in the morphological analysis of blood cells",
+    "authors": "J. Rodellar, S. Alférez, A. Acevedo, A. Molina, A. Merino",
+    "venue": "International Journal of Laboratory Hematology",
+    "doi": "10.1111/ijlh.12818"
+  },
+  {
+    "year": 2018,
+    "title": "Optimizing morphology through blood cell image analysis",
+    "authors": "A. Merino, L. Puigví, L. Boldú, S. Alférez, J. Rodellar",
+    "venue": "International Journal of Laboratory Hematology",
+    "doi": "10.1111/ijlh.12832"
+  },
+  {
+    "year": 2018,
+    "title": "Wind turbine fault detection and classification by means of image texture analysis",
+    "authors": "M. Ruiz, L. E. Mujica, S. Alférez, L. Acho, C. Tutivén, Y. Vidal, J. Rodellar, F. Pozo",
+    "venue": "Mechanical Systems and Signal Processing",
+    "doi": "10.1016/j.ymssp.2017.12.035"
+  },
+  {
+    "year": 2017,
+    "title": "Feature Analysis and Automatic Identification of Leukemic Lineage Blast Cells and Reactive Lymphoid Cells from Peripheral Blood Cell Images",
+    "authors": "L. Bigorra, A. Merino, S. Alférez, J. Rodellar",
+    "venue": "Journal of Clinical Laboratory Analysis",
+    "doi": "10.1002/jcla.22024"
+  },
+  {
+    "year": 2017,
+    "title": "New quantitative features for the morphological differentiation of abnormal lymphoid cell images from peripheral blood",
+    "authors": "L. Puigví, A. Merino, S. Alférez, A. Acevedo, J. Rodellar",
+    "venue": "Journal of Clinical Pathology",
+    "doi": "10.1136/jclinpath-2017-204389"
+  },
+  {
+    "year": 2016,
+    "title": "Characterization and automatic screening of reactive and abnormal neoplastic B lymphoid cells from peripheral blood",
+    "authors": "S. Alférez, A. Merino, L. Bigorra, J. Rodellar",
+    "venue": "International Journal of Laboratory Hematology",
+    "doi": "10.1111/ijlh.12473"
+  },
+  {
+    "year": 2015,
+    "title": "Automatic Recognition of Atypical Lymphoid Cells From Peripheral Blood by Digital Image Analysis",
+    "authors": "S. Alférez, A. Merino, L. Bigorra, L. Mujica, M. Ruiz, J. Rodellar",
+    "venue": "American Journal of Clinical Pathology",
+    "doi": "10.1309/AJCP78IFSTOGZZJN",
+    "selected": true
+  },
+  {
+    "year": 2014,
+    "title": "Automatic classification of atypical lymphoid B cells using digital blood image processing",
+    "authors": "S. Alférez, A. Merino, L. E. Mujica, M. Ruiz, L. Bigorra, J. Rodellar",
+    "venue": "International Journal of Laboratory Hematology",
+    "doi": "10.1111/ijlh.12175"
+  }
+]
