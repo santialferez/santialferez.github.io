@@ -30,6 +30,7 @@ profiles = {
     'scholar':'https://scholar.google.es/citations?user=nv-dqI8AAAAJ&hl=en',
     'orcid':'https://orcid.org/0000-0001-8661-1096',
     'github':'https://github.com/santialferez',
+    'linkedin':'https://www.linkedin.com/in/santiagoalferez/',
     'futur':'https://futur.upc.edu/EdwinSantiagoAlferezBaquero',
 }
 for lang in ['en','es']:

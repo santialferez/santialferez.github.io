@@ -1,7 +1,7 @@
 {% from "icons.html" import icon, symbols %}
 {% macro external(label,url,cls='textlink') %}<a class="{{cls}}" href="{{url}}" target="_blank" rel="noopener">{{label}} {{icon('out')}}</a>{% endmacro %}
 {% macro profiles_list() %}
-<div class="profiles">{% for key,label in [('scholar','Google Scholar'), ('orcid','ORCID'), ('github','GitHub')] %}
+<div class="profiles">{% for key,label in [('scholar','Google Scholar'), ('orcid','ORCID'), ('github','GitHub'), ('linkedin','LinkedIn')] %}
 <a href="{{profiles[key]}}" target="_blank" rel="noopener" aria-label="{{label}}" title="{{label}}">{{icon(key)}}<span>{{label}}</span></a>
 {% endfor %}</div>
 {% endmacro %}

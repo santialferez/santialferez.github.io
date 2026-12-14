@@ -60,12 +60,12 @@ h1{font-size:clamp(60px,5.96vw,86px);line-height:1.05;letter-spacing:-.048em;mar
 .portrait{position:absolute;inset:0;pointer-events:none}
 #wave{position:absolute;width:100%;height:100%;inset:0}
 .portrait-image{position:absolute;top:9%;left:calc(50% + 45px);width:auto;max-width:none;height:141.6%;mix-blend-mode:multiply;filter:contrast(1.075) saturate(.83)}
-.actions{gap:26px}
+.actions,.actions .profiles{gap:18px}
 .button{display:inline-flex;justify-content:center;align-items:center;gap:10px;padding:0 22px;min-height:48px;color:white;font-size:15.5px;font-weight:600;line-height:1.15;background:var(--wine);border-radius:8px;white-space:nowrap}
 .button:hover,button.button:not(:disabled):hover{background:var(--dark);color:white}
 .button .icon{width:19px;height:19px}
 .profiles{gap:23px;font-size:15px;font-weight:500}
-.profiles a{gap:7px;min-height:44px}
+.profiles a{gap:7px;min-height:44px;white-space:nowrap}
 .profiles .icon{width:21px;height:21px}
 .profiles a:first-child .icon{width:24px;height:24px}
 .actions .profiles:before{content:'';background:#cfc9c8;width:1px;height:26px}
@@ -180,10 +180,14 @@ footer small{font-size:13px;color:var(--sub)}
 .credit{text-decoration:underline;text-underline-offset:2px}
 .credit .icon{display:none}
 @media(min-width:1650px){.hero-inner{padding-block:85px}}
+@media(min-width:1081px) and (max-width:1340px){
+  .actions .profiles{font-size:14px;gap:14px}
+  .actions .profiles a{gap:5px}
+}
 @media(max-width:1210px){
   :root{--gutter:6vw}
   nav{margin-left:2%}
-  .actions,.actions .profiles{gap:17px}
+  .actions{gap:14px}
   .profiles{font-size:14px}
   .portrait-image{left:52%;height:139.2%}
   .paper-links{gap:12px}
@@ -299,6 +303,9 @@ footer small{font-size:13px;color:var(--sub)}
   .affiliation{flex-direction:column;align-items:flex-start;gap:4px}
   .location:before{display:none}
 }
+@media(max-width:480px){
+  .footline .profiles{display:grid;grid-template-columns:repeat(2,1fr);gap:0 12px}
+}
 @media(max-width:440px){
   .head-tools{gap:14px}
   .langs{gap:4px}
@@ -314,7 +321,8 @@ footer small{font-size:13px;color:var(--sub)}
 @media(max-width:370px){
   .actions .profiles:before,.contact-link .icon{display:none}
   .button{padding-inline:13px}
-  .footline .profiles{gap:10px;font-size:13px}
+  .actions,.actions .profiles{gap:10px}
+  .footline .profiles{font-size:13px}
   .cells{right:-7%;top:5%}
   .topic{padding:20px 15px}
   .viewer-toolbar strong{font-size:12px}
